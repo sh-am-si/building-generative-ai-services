@@ -14,7 +14,7 @@ async def is_admin(user: User = Depends(AuthService.get_current_user)) -> User:
     return user
 
 
-# routers/genai.py
+# routes/resource.py
 
 from dependencies.auth import is_admin
 from fastapi import APIRouter, Depends
