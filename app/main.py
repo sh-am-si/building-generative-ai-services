@@ -1,9 +1,20 @@
+import os
+
 from fastapi import FastAPI
 from openai import OpenAI
+from mistralai import Mistral
 
+from dotenv import dotenv_values
+
+
+config = dotenv_values(".env")  # Returns a dict
+# api_key = config["OPENAI_API_KEY"]
+
+# print(api_key)
 
 app = FastAPI()
-openai_client = OpenAI(api_key="your_api_key")
+# openai_client = OpenAI(api_key=api_key)
+client = Mistral(api_key=config["MISTRAL_API_KEY"])
 
 
 @app.get("/")
@@ -13,11 +24,10 @@ def root_controller():
 
 @app.get("/chat")
 def chat_controller(prompt: str = "Inspire me"):
-    response = openai_client.chat.completions.create(
-        model="gpt-3.5-turbo",
+    response = client.chat.complete(
+        model="mistral-small-2603",
         messages=[
-            {"role": "system", "content": "You are a helpful assistant."},
-            {"role": "user", "content": prompt},
+            {"role": "user", "content": prompt}
         ],
     )
     statement = response.choices[0].message.content.strip()
